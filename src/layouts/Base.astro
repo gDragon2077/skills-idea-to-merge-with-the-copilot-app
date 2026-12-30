@@ -48,47 +48,59 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         src: url('/fonts/MonaspaceXenon-700.woff2') format('woff2');
       }
       :root {
-        color-scheme: light dark;
-        --accent: #3b82f6;
-        --border: #8883;
-        --muted: color-mix(in srgb, currentColor 60%, transparent);
-        --radius: 0.6rem;
+        color-scheme: light;
+        --accent: #4a43c6;
+        --border: #dedcf0;
+        --muted: #65637a;
+        --radius: 0.85rem;
         --font-body: 'Monaspace Neon', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
         --font-head: 'Monaspace Xenon', 'Monaspace Neon', ui-monospace, monospace;
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { min-height: 100%; background: #f5f4fc; }
       body {
+        color: #24233a;
+        background: radial-gradient(ellipse at top, #eae8ff, transparent 65%);
         font-family: var(--font-body);
         line-height: 1.5;
-        max-width: 40rem;
+        max-width: 52rem;
+        min-height: 100vh;
         margin: 0 auto;
-        padding: 2.5rem 1.25rem 4rem;
+        padding: 5rem 1.25rem 4rem;
       }
-      header { margin-bottom: 1.5rem; }
-      h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-family: var(--font-head); letter-spacing: -0.01em; }
-      .tagline { margin: 0; color: var(--muted); }
-
+      header { margin-bottom: 2.5rem; }
+      h1 { margin: 0 0 0.75rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; font-family: var(--font-head); letter-spacing: -0.04em; }
+      .tagline { max-width: 42rem; margin: 0; color: var(--muted); }
+      main {
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        border: 1px solid #fff;
+        border-radius: 1.5rem;
+        background: #fff;
+        box-shadow: 0 1.25rem 4rem #34307812;
+      }
       form {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0.75rem;
         align-items: end;
-        margin: 1.5rem 0 0.5rem;
+        margin: 0 0 0.5rem;
       }
-      .field { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 16rem; }
+      .field { display: flex; flex-direction: column; gap: 0.5rem; flex: 1 1 16rem; min-width: 0; }
       label { font-size: 0.85rem; font-weight: 600; }
       input {
-        padding: 0.6rem 0.7rem;
+        min-width: 0;
+        padding: 0.85rem 1rem;
         border: 1px solid var(--border);
         border-radius: var(--radius);
         font: inherit;
-        background: transparent;
+        background: #fafaff;
         color: inherit;
       }
       input:focus-visible,
       button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       button {
-        padding: 0.6rem 1rem;
+        padding: 0.85rem 1.1rem;
         border: 1px solid transparent;
         border-radius: var(--radius);
         background: var(--accent);
@@ -97,63 +109,72 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         font-weight: 600;
         cursor: pointer;
       }
-      button:hover { filter: brightness(1.05); }
-      .hint { margin: 0 0 1.5rem; font-size: 0.8rem; color: var(--muted); }
-
+      button:hover { filter: brightness(0.94); }
+      .hint { margin: 0; font-size: 0.8rem; color: var(--muted); }
+      .status { margin: 0.5rem 0 0; color: #343078; font-size: 0.8rem; }
+      .status:empty { display: none; }
+      section { margin-top: 2.5rem; }
       #list-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        margin: 0.5rem 0;
+        margin-bottom: 1rem;
       }
-      .list-title { margin: 0; font-size: 1rem; font-family: var(--font-head); }
+      .eyebrow { margin: 0 0 0.25rem; color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; }
+      .list-title { margin: 0; font-size: 1.25rem; font-family: var(--font-head); }
       .clear {
         background: transparent;
-        color: inherit;
+        color: var(--muted);
         border: 1px solid var(--border);
-        padding: 0.35rem 0.7rem;
+        padding: 0.45rem 0.7rem;
         font-size: 0.8rem;
         font-weight: 500;
       }
       .clear:hover { border-color: currentColor; }
-
       ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
       li.bookmark {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: space-between;
         gap: 0.5rem 0.75rem;
-        padding: 0.75rem 0.9rem;
+        padding: 1rem;
         border: 1px solid var(--border);
         border-radius: var(--radius);
+        background: #fcfcff;
       }
-      .bookmark .url { flex: 1 1 12rem; overflow-wrap: anywhere; }
+      .bookmark-details { flex: 1 1 15rem; min-width: 0; overflow-wrap: anywhere; }
+      .bookmark .url { color: #343078; text-underline-offset: 0.2em; }
       .bookmark .slug {
-        font-family: ui-monospace, "SF Mono", monospace;
+        font-family: var(--font-body);
         font-size: 0.85rem;
-        padding: 0.15rem 0.5rem;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--accent) 18%, transparent);
+        color: var(--accent);
+        font-weight: 600;
       }
       .bookmark .copy {
         background: transparent;
-        color: inherit;
+        color: var(--accent);
         border: 1px solid var(--border);
-        padding: 0.3rem 0.6rem;
+        padding: 0.4rem 0.7rem;
         font-size: 0.8rem;
-        font-weight: 500;
       }
       .empty {
         margin: 0;
-        padding: 1.5rem;
+        padding: 2.5rem 1rem;
         text-align: center;
-        color: var(--muted);
+        font-family: var(--font-head);
+        font-weight: 600;
         border: 1px dashed var(--border);
         border-radius: var(--radius);
+        background: #fafaff;
       }
-
-      footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+      .empty span { color: var(--muted); font-family: var(--font-body); font-size: 0.8rem; font-weight: 400; }
+      footer { margin-top: 1.5rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+      @media (max-width: 36rem) {
+        body { padding-top: 2.5rem; }
+        form > button { width: 100%; }
+      }
     </style>
   </head>
   <body>
